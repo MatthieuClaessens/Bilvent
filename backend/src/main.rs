@@ -1,3 +1,10 @@
 fn main() {
-    println!("Hello, world!");
+    println!("
+
+     █████▄ ▄▄ ▄▄   ▄▄ ▄▄ ▄▄▄▄▄ ▄▄  ▄▄ ▄▄▄▄▄▄
+     ██▄▄██ ██ ██   ██▄██ ██▄▄  ███▄██   ██
+     ██▄▄█▀ ██ ██▄▄▄ ▀█▀  ██▄▄▄ ██ ▀██   ██
+Inventory, quoting & invoicing engine · Backend v1.0
+            Author: Matthieu CLAESSENS
+                                         ");
 }
