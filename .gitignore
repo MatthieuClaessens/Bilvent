@@ -1,0 +1,27 @@
+# Rust / Cargo
+backend/target/
+**/target/
+
+# Frontend / Node / Tauri (futur client)
+node_modules/
+dist/
+build/
+
+# Environnement & secrets locaux
+.env
+.env.*
+!.env.example
+
+# IDEs & éditeurs
+.idea/
+backend/.idea/
+.vscode/
+*.iml
+out/
+
+# Système / temporaires
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
