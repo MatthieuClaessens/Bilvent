@@ -6,7 +6,7 @@ use crate::domain::article::article_dto::ArticleDTO;
 
 
 
-pub async fn ensure_article_exists<C: ConnectionTrait>(db: &C, article_id: u64) -> Result<ArticleModel, DbErr> {
+pub async fn ensure_article_exists<C: ConnectionTrait>(db: &C, article_id: i64) -> Result<ArticleModel, DbErr> {
     Article::find_by_id(article_id).one(db).await?.ok_or_else(|| DbErr::RecordNotFound("Article not found.".to_string()))
 }
 
@@ -29,13 +29,13 @@ pub async fn get_all_articles<C: ConnectionTrait>(db: &C) -> Result<Vec<ArticleM
     Article::find().all(db).await
 }
 
-pub async fn delete_article<C: ConnectionTrait>(db: &C, id: u64) -> Result<DeleteResult, DbErr> {
+pub async fn delete_article<C: ConnectionTrait>(db: &C, id: i64) -> Result<DeleteResult, DbErr> {
     Article::delete_by_id(id).exec(db).await
 }
 
 pub async fn edit_article<C: ConnectionTrait>(
     db: &C,
-    id: u64,
+    id: i64,
     article_dto: ArticleDTO,
 ) -> Result<ArticleModel, DbErr> {
     let model = ensure_article_exists(db, id).await?;
